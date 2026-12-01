@@ -42,6 +42,7 @@ Daycare communication app: teachers publish posts (activity / achievement / noti
 ## Supabase
 
 - Backend del proyecto. El MCP server de Supabase (remote, `https://mcp.supabase.com/mcp`) está configurado globalmente en `~/.config/opencode/opencode.json` y apunta al project ref `rqvennwvmfjsuvjqwnim`.
+- Para conectar la aplicación Next.js con Supabase se utilizarán los paquetes oficiales `@supabase/ssr` y `@supabase/supabase-js`, siguiendo el patrón oficial de Supabase para Next.js (clientes separados para servidor y navegador, y manejo de sesión mediante cookies). No implementar clientes propios basados directamente en `fetch` ni usar librerías alternativas para esta integración.
 - Skills `supabase` y `supabase-postgres-best-practices` vendidas en `.agents/skills/`: cárgalas (skill tool) antes de cualquier tarea que toque Supabase o Postgres (schema, RLS, migraciones, auth, queries, debugging).
 - El esquema de BD de referencia vive en `../07-DB-Schema` (referencia `docs` en `opencode.json`): es solo referencia, aún no está implementado en la base de datos.
 - Credenciales: `.env` (gitignored) contiene `SUPABASE_DB_PASSWORD`; `.env.example` es el template trackeado. Nunca commitear claves.
