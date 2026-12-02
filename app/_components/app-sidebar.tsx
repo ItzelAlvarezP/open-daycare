@@ -52,9 +52,16 @@ const NAV_ITEMS = [
   },
 ];
 
-export function AppSidebar() {
+export type SidebarUser = {
+  fullName: string;
+  roleLabel: string;
+  daycareName: string;
+};
+
+export function AppSidebar({ user }: { user: SidebarUser }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const initial = user.fullName.charAt(0).toUpperCase();
 
   // cierra con Escape mientras el drawer está abierto
   useEffect(() => {
@@ -152,14 +159,15 @@ export function AppSidebar() {
         <div className="mt-[10px] border-t border-line pt-[14px]">
           <div className="flex items-center gap-[11px] px-2 py-1.5">
             <span className="flex size-[38px] flex-none items-center justify-center rounded-full bg-avatar-to font-display text-[16px] font-semibold text-white">
-              C
+              {initial}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[14px] font-extrabold text-ink">
-                Caro Giménez
+              <span className="block truncate text-[14px] font-extrabold text-ink">
+                {user.fullName}
               </span>
-              <span className="block text-[12px] text-muted">
-                Maestra · Soles
+              <span className="block truncate text-[12px] text-muted">
+                {user.roleLabel}
+                {user.daycareName ? ` · ${user.daycareName}` : ""}
               </span>
             </span>
             <a

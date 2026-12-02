@@ -168,6 +168,21 @@ insert into auth.users (
 
 Convenciones del doc: PK uuid default `gen_random_uuid()` (aquí la aporta `auth.users`), persistido en inglés, etiquetas visibles traducidas en UI. No se duplican `email` ni `password_hash` — viven en `auth.users`.
 
+## Acceso del staff de prueba
+
+- **Correo:** `staff.soles@opendaycare.test`
+- **Contraseña:** `HIq637QWteZ0WXjKqFrV67m6GzvkBszE!aA1`
+
+## Cómo restablecer la contraseña del staff de prueba
+
+`staff.soles@opendaycare.test` es el usuario de acceso a OpenDayCare. `<password>` en el SQL es un marcador: Supabase Auth conserva solo el hash de la contraseña. Si no guardaste la original, debes establecer una nueva.
+
+Como `.test` es un dominio de prueba, no cuentes con recibir un enlace por correo. Pide a un administrador del proyecto que siga estos pasos:
+
+1. En Supabase, abre **Authentication → Users**, busca `staff.soles@opendaycare.test` y copia su UUID.
+2. Desde un servidor de confianza, usa la [API de administración de Supabase Auth](https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid): `supabase.auth.admin.updateUserById(userId, { password: newPassword })`. Usa el UUID de la cuenta existente; así conserva su perfil y guardería.
+3. Guarda la nueva contraseña en un gestor de contraseñas y compártela con el titular por un canal privado. No la incluyas en el spec ni en la migración.
+
 ## Implementation plan
 
 1. Estado previo: `list_migrations` + `execute_sql` sobre `pg_tables` / `pg_type` para confirmar que `public.users`, `user_role`, `user_status` y el schema `private` no existen; obtener el `id` real de «Guardería Sala Soles». Manual: reporte del estado actual.

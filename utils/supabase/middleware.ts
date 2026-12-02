@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
-export const createClient = async (request: NextRequest) => {
+export const updateSession = async (request: NextRequest) => {
   let supabaseResponse = NextResponse.next({
     request: {
       headers: request.headers,
@@ -31,7 +31,8 @@ export const createClient = async (request: NextRequest) => {
   })
 
   // Sin getClaims() los tokens pueden no refrescarse y cerrar sesiones al azar.
-  await supabase.auth.getClaims()
+  // Además valida la firma del JWT, así que es la única fuente confiable aquí.
+  const { data } = await supabase.auth.getClaims()
 
-  return supabaseResponse
+  return { supabase, response: supabaseResponse, claims: data?.claims ?? null }
 }

@@ -1,7 +1,16 @@
+import { getSafeRedirectPath } from "@/lib/auth/redirect";
 import { SunLogo } from "../../_components/sun-logo";
+import { LoginForm } from "./login-form";
 
-/* Login solo diseño según login.dc.html, sin selector de rol ni lógica */
-export default function LoginPage() {
+/* Login real con Server Action según login.dc.html */
+export const instant = false;
+
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const params = await searchParams;
+  const next = getSafeRedirectPath(
+    typeof params.next === "string" ? params.next : undefined,
+  );
+
   return (
     <main className="grid min-h-dvh grid-cols-1 bg-auth-bg md:grid-cols-[1.05fr_1fr]">
       <section className="relative flex flex-col justify-between overflow-hidden bg-[linear-gradient(155deg,var(--color-auth-from)_0%,var(--color-avatar-to)_45%,var(--color-auth-to)_100%)] px-8 py-10 text-white md:px-[60px] md:py-14">
@@ -34,38 +43,7 @@ export default function LoginPage() {
           <h2 className="font-display text-[30px] font-semibold text-ink">Iniciar sesión</h2>
           <p className="mb-7 mt-1.5 text-[15px] text-muted-dark">Ingresá para ver el día de hoy.</p>
 
-          <label htmlFor="email" className="mb-2 block text-xs font-bold tracking-[.7px] text-muted-dark">
-            EMAIL
-          </label>
-          <input
-            id="email"
-            type="email"
-            defaultValue="caro@opendaycare.com"
-            className="mb-[18px] w-full rounded-cta border border-auth-border bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-placeholder focus:outline-none"
-          />
-
-          <label htmlFor="password" className="mb-2 block text-xs font-bold tracking-[.7px] text-muted-dark">
-            CONTRASEÑA
-          </label>
-          <input
-            id="password"
-            type="password"
-            placeholder="••••••••"
-            className="mb-[10px] w-full rounded-cta border border-auth-border bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-placeholder focus:outline-none"
-          />
-
-          <div className="mb-5 text-right">
-            <a href="#" className="text-[13.5px] font-bold text-clay-deep">
-              ¿Olvidaste tu contraseña?
-            </a>
-          </div>
-
-          <a
-            href="#"
-            className="block rounded-[15px] bg-[linear-gradient(180deg,var(--color-cta-from),var(--color-cta-to))] py-[15px] text-center text-base font-extrabold text-white shadow-auth-cta"
-          >
-            Iniciar sesión
-          </a>
+          <LoginForm next={next} />
 
           <p className="mt-6 text-center text-[14.5px] text-muted-dark">
             ¿Te invitó la guardería?{" "}
